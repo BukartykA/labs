@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №10 — Створення серверного застосунку на Node.js</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+      line-height: 1.6;
+      padding: 32px 20px 80px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-link {
+      color: #10b981;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .back-link:hover {
+      opacity: 0.8;
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .github-btn:hover {
+      background: #273549;
+      border-color: #38bdf8;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card {
+      border-top: 3px solid #06b6d4;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.12);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .student-meta {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .student-meta strong {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: #f8fafc;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .arch-desc {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .arch-list {
+      padding-left: 20px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    code {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.88rem;
+    }
+
+    .endpoints-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .endpoint-row {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .endpoint-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .method-badge {
+      font-family: 'Consolas', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .method-get {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .method-options {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .endpoint-path {
+      font-family: 'Consolas', monospace;
+      font-weight: 600;
+      color: #f8fafc;
+      font-size: 0.98rem;
+    }
+
+    .endpoint-sub {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    .btn-action {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #273549;
+      border-color: #38bdf8;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+      color: #06281e;
+      border: none;
+      padding: 10px 24px;
+      font-weight: 700;
+      min-width: 220px;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .status-pill {
+      font-family: 'Consolas', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    .response-box-wrap {
+      margin-top: 20px;
+    }
+
+    .response-label {
+      color: #10b981;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .response-status {
+      color: #94a3b8;
+      font-family: 'Consolas', monospace;
+      font-size: 0.82rem;
+    }
+
+    pre {
+      background: #070b14;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .code-cmd {
+      color: #cbd5e1;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+
+    footer a {
+      color: #10b981;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="../index.html">← Повернутися до списку робіт</a>
+      <a class="github-btn" href="https://github.com/BukartyK/labs/tree/main/lab10" target="_blank">Код на GitHub</a>
+    </div>
+
+    <section class="card hero-card">
+      <span class="badge">LAB 10</span>
+      <h1>Створення серверного застосунку на Node.js</h1>
+      <p class="student-meta">Студент: <strong>Букартик Андрій</strong> (userId: 2) • Сервер: <code>bukartyka-labs-todo.onrender.com</code></p>
+    </section>
+
+    <section class="card">
+      <h2>Опис серверної архітектури</h2>
+      <p class="arch-desc">
+        HTTP REST API сервер реалізовано на вбудованому модулі <code>node:http</code> без використання сторонніх залежностей. Конфігурація проєкту налаштована на стандарт ES-модулів (<code>"type": "module"</code>).
+      </p>
+      <ul class="arch-list">
+        <li><strong>CORS політика:</strong> налаштовано заголовки <code>Access-Control-Allow-Origin: *</code> для взаємодії з Angular та клієнтськими застосунками.</li>
+        <li><strong>Preflight OPTIONS:</strong> запити перевірки CORS успішно завершуються зі статусом HTTP 204 No Content.</li>
+        <li><strong>Експорт моделі:</strong> файл <code>data.js</code> містить масив об'єктів Todo з прив'язкою до ідентифікатора студента (<code>userId: 2</code>).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Маршрутизація сервера (API Endpoints)</h2>
+      <div class="endpoints-list">
+        <div class="endpoint-row">
+          <div class="endpoint-left">
+            <span class="method-badge method-get">GET</span>
+            <div>
+              <div class="endpoint-path">/</div>
+              <div class="endpoint-sub">Текстовий статус працездатності сервера</div>
+            </div>
+          </div>
+          <button class="btn-action" onclick="fetchEndpoint('/')">Переглянути відповідь</button>
+        </div>
+
+        <div class="endpoint-row">
+          <div class="endpoint-left">
+            <span class="method-badge method-get">GET</span>
+            <div>
+              <div class="endpoint-path">/api/v1/todoItem</div>
+              <div class="endpoint-sub">JSON-список задач (userId: 2)</div>
+            </div>
+          </div>
+          <button class="btn-action btn-primary" onclick="fetchEndpoint('/api/v1/todoItem')">Отримати JSON</button>
+        </div>
+
+        <div class="endpoint-row">
+          <div class="endpoint-left">
+            <span class="method-badge method-options">OPTIONS</span>
+            <div>
+              <div class="endpoint-path">/api/v1/todoItem</div>
+              <div class="endpoint-sub">CORS Preflight відповідь сервера</div>
+            </div>
+          </div>
+          <span class="status-pill">HTTP 204</span>
+        </div>
+      </div>
+
+      <div class="response-box-wrap">
+        <div class="response-label">
+          <span>Відповідь сервера:</span>
+          <span class="response-status" id="response-status">Завантаження...</span>
+        </div>
+        <pre id="response-output">Очікування відповіді від https://bukartyka-labs-todo.onrender.com...</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Інструкція запуску бекенду</h2>
+      <p class="arch-desc">Для запуску сервера в локальному середовищі:</p>
+      <pre class="code-cmd"># Перейти у директорію lab10
+cd lab10
+
+# Запуск сервера
+npm start
+
+# Запуск у режимі автоматичного перезапуску при зміні файлів
+node --watch server.js</pre>
+    </section>
+
+    <footer>
+      © 2026 Букартик Андрій • <a href="../index.html">На головну</a> | <a href="https://bukartyka-labs-todo.onrender.com/api/v1/todoItem" target="_blank">Пряме посилання на API (Render)</a>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = "https://bukartyka-labs-todo.onrender.com";
+    const outputEl = document.getElementById("response-output");
+    const statusEl = document.getElementById("response-status");
+
+    async function fetchEndpoint(path) {
+      statusEl.textContent = `Запит GET ${path}... (якщо сервер спав, зачекайте ~30 сек)`;
+      outputEl.textContent = "Виконується запит до Render...";
+
+      try {
+        const res = await fetch(API_BASE + path);
+        const contentType = res.headers.get("content-type") || "";
+        statusEl.textContent = `HTTP ${res.status} ${res.statusText}`;
+
+        if (contentType.includes("application/json")) {
+          const data = await res.json();
+          outputEl.textContent = JSON.stringify(data, null, 2);
+        } else {
+          const text = await res.text();
+          outputEl.textContent = text;
+        }
+      } catch (err) {
+        statusEl.textContent = "Помилка з'єднання";
+        outputEl.textContent = "Не вдалося отримати відповідь від сервера: " + err.message;
+      }
+    }
+
+    // Автоматично завантажуємо список завдань при відкритті сторінки
+    fetchEndpoint("/api/v1/todoItem");
+  </script>
+</body>
+</html>
