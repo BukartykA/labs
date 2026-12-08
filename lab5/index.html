@@ -3,20 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота №5 — Варіант 2 (Онлайн-магазин)</title>
+  <title>Лабораторна робота №5 — Онлайн-магазин (ООП у JS)</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { color: #003366; }
-    .hint { background: #f4f6f9; padding: 12px 16px; border-left: 4px solid #003366; }
-    a { color: #0055aa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-block;
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .shop-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.15);
+    }
+    .shop-header h1 { font-size: 1.55rem; }
+    .customer-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+    .section-heading {
+      font-size: 1.25rem;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .product-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .category-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #059669;
+    }
+    .orders-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .order-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #2563eb;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .order-items {
+      list-style: none;
+      margin-bottom: 14px;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+    .order-items li {
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .order-total {
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
   </style>
 </head>
 <body>
-  <p><a href="../index.html">← На головну курсу</a></p>
-  <h1>Лабораторна робота №5: Проектування системи класів (Варіант 2 — Онлайн-магазин)</h1>
-  <p class="hint">Відкрийте панель розробника (<strong>F12</strong> → вкладка <strong>Console</strong>), щоб переглянути результати створення товарів, замовлень та покупця.</p>
+  <div class="wrapper">
+    <a class="back-link" href="../index.html">← На головну курсу</a>
+
+    <div class="shop-header">
+      <div>
+        <h1>TechStore — Система класів (ЛР №5)</h1>
+        <p style="color: #93c5fd; font-size: 0.9rem;">Успадкування класів: User → Customer, Product, Order</p>
+      </div>
+      <div class="customer-pill" id="customer-info">Покупець: завантаження...</div>
+    </div>
+
+    <h2 class="section-heading">Каталог товарів (клас Product)</h2>
+    <div class="products-grid" id="products-grid"></div>
+
+    <h2 class="section-heading">Замовлення покупця (клас Order)</h2>
+    <div class="orders-list" id="orders-list"></div>
+  </div>
 
   <script type="module" src="index.js"></script>
+  <script type="module">
+    import { Product } from "./models/Product.js";
+    import { Customer } from "./models/Customer.js";
+    import { Order } from "./models/Order.js";
+
+    const products = [
+      new Product("Ноутбук Lenovo IdeaPad", 28500, "Електроніка"),
+      new Product("Бездротова миша Logitech", 1200, "Аксесуари"),
+      new Product("Навушники Sony", 4300, "Аудіо")
+    ];
+
+    const customer = new Customer("Андрій Букартик");
+    const order1 = new Order([products[0], products[1]]);
+    const order2 = new Order();
+    order2.addProduct(products[2]);
+    customer.addOrder(order1);
+    customer.addOrder(order2);
+
+    document.getElementById("customer-info").textContent = customer.getInfo();
+
+    document.getElementById("products-grid").innerHTML = products.map(p => `
+      <div class="product-card">
+        <div>
+          <span class="category-tag">${p.category}</span>
+          <div class="product-name">${p.name}</div>
+        </div>
+        <div class="product-price">${p.price.toLocaleString('uk-UA')} грн</div>
+      </div>
+    `).join('');
+
+    const orders = customer.orders || [order1, order2];
+    document.getElementById("orders-list").innerHTML = orders.map((ord, idx) => {
+      const items = ord.products || [];
+      const total = items.reduce((sum, item) => sum + item.price, 0);
+      return `
+        <div class="order-card">
+          <div class="order-header">
+            <strong>Замовлення #${idx + 1}</strong>
+            <span style="color: #059669; font-size: 0.85rem; font-weight: 600;">Оформлено</span>
+          </div>
+          <ul class="order-items">
+            ${items.map(i => `<li><span>${i.name}</span><span>${i.price.toLocaleString('uk-UA')} грн</span></li>`).join('')}
+          </ul>
+          <div class="order-total">Разом: ${total.toLocaleString('uk-UA')} грн</div>
+        </div>
+      `;
+    }).join('');
+  </script>
 </body>
 </html>

@@ -3,20 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота №4 — Варіант 2</title>
+  <title>Лабораторна робота №4 — Функції у JavaScript</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { color: #003366; }
-    .hint { background: #f4f6f9; padding: 12px 16px; border-left: 4px solid #003366; }
-    a { color: #0055aa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-block;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+    }
+    .task-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+    }
+    .task-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .task-call {
+      font-family: 'Consolas', monospace;
+      background: #0f172a;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      border-left: 3px solid #38bdf8;
+    }
+    .task-result {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #4ade80;
+    }
+    @media (max-width: 480px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <p><a href="../index.html">← На головну курсу</a></p>
-  <h1>Лабораторна робота №4: Робота з функціями у JavaScript (Варіант 2)</h1>
-  <p class="hint">Відкрийте панель розробника (<strong>F12</strong> → вкладка <strong>Console</strong>), щоб переглянути результати виконання всіх функцій.</p>
+  <div class="wrapper">
+    <a class="back-link" href="../index.html">← На головну курсу</a>
+    <header>
+      <h1>Лабораторна робота №4: Функції у JavaScript</h1>
+      <p class="subtitle">Візуалізація виконання функцій (також дублюється у DevTools Console — F12)</p>
+    </header>
+    <div id="output" class="results-grid"></div>
+  </div>
 
   <script src="main.js"></script>
+  <script>
+    const output = document.getElementById('output');
+    const setResults = [];
+    processSet(uniqueNumbers, (num) => setResults.push(num * 2));
+
+    const tasks = [
+      { badge: "Завдання 1 • Function Declaration", call: "findMax(15, 42)", res: findMax(15, 42) },
+      { badge: "Завдання 2 • Function Expression", call: "subtract(25, 9)", res: subtract(25, 9) },
+      { badge: "Завдання 3 • Arrow Function", call: "sqrt(64)", res: sqrt(64) },
+      { badge: "Завдання 4 • Рекурсія (геом. прогресія)", call: "geometricProgression(4, 2, 3)", res: geometricProgression(4, 2, 3) },
+      { badge: "Завдання 5 • Замикання (Closures)", call: "divideBy2(20) / divideBy5(50)", res: `${divideBy2(20)} та ${divideBy5(50)}` },
+      { badge: "Завдання 6 • Функції вищого порядку", call: "applyOperation(6, 4, add / multiply)", res: `Додавання: ${applyOperation(6, 4, add)}, Множення: ${applyOperation(6, 4, multiply)}` },
+      { badge: "Завдання 7* • Обробка Set + Callback", call: "processSet([10, 20, 30, 40], x => x * 2)", res: `[ ${setResults.join(', ')} ]` }
+    ];
+
+    output.innerHTML = tasks.map(t => `
+      <div class="task-card">
+        <span class="task-badge">${t.badge}</span>
+        <div class="task-call">${t.call}</div>
+        <div class="task-result">Результат: ${t.res}</div>
+      </div>
+    `).join('');
+  </script>
 </body>
 </html>
