@@ -14,12 +14,12 @@
     body {
       min-height: 100vh;
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      background: radial-gradient(ellipse at top, #1b2735 0%, #090a0f 100%);
       color: #f1f5f9;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 40px 20px;
+      padding: 40px 20px 95px;
       overflow-x: hidden;
       position: relative;
     }
@@ -32,6 +32,24 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+    }
+
+    /* Смуга зимового болота та мокрого снігу знизу */
+    .slush-ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 75px;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .slush-ground svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .container {
@@ -136,6 +154,36 @@
     </nav>
   </main>
 
+  <!-- Зимове болото та калюжі з талого снігу -->
+  <div class="slush-ground">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="mudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#4e443c" />
+          <stop offset="45%" stop-color="#362e28" />
+          <stop offset="100%" stop-color="#1f1a16" />
+        </linearGradient>
+        <linearGradient id="snowEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#64748b" stop-opacity="0.2" />
+        </linearGradient>
+      </defs>
+      <!-- Задній горбок брудного снігу -->
+      <path fill="url(#snowEdge)" d="M0,45 C220,25 380,60 620,40 C860,20 1120,55 1440,35 L1440,90 L0,90 Z" />
+      <!-- Основний шар болота та сльоти -->
+      <path fill="url(#mudGrad)" d="M0,55 C190,42 360,68 580,52 C820,36 1050,66 1280,48 C1360,42 1410,50 1440,52 L1440,90 L0,90 Z" />
+      <!-- Водянисті калюжі та сліди талого снігу -->
+      <ellipse cx="260" cy="70" rx="115" ry="7" fill="#576574" opacity="0.45" />
+      <ellipse cx="255" cy="69" rx="70" ry="3" fill="#94a3b8" opacity="0.25" />
+      <ellipse cx="740" cy="64" rx="140" ry="8" fill="#576574" opacity="0.4" />
+      <ellipse cx="730" cy="63" rx="85" ry="3.5" fill="#94a3b8" opacity="0.22" />
+      <ellipse cx="1180" cy="68" rx="125" ry="7" fill="#576574" opacity="0.45" />
+      <!-- Острівці нерозталого сірого снігу в болоті -->
+      <ellipse cx="470" cy="62" rx="45" ry="5" fill="#94a3b8" opacity="0.35" />
+      <ellipse cx="960" cy="60" rx="55" ry="6" fill="#94a3b8" opacity="0.3" />
+    </svg>
+  </div>
+
   <script>
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
@@ -148,7 +196,7 @@
       height = canvas.height = window.innerHeight;
     });
 
-    const snowflakes = Array.from({ length: 110 }, () => ({
+    const snowflakes = Array.from({ length: 115 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       r: Math.random() * 3 + 1,
@@ -169,7 +217,8 @@
         flake.y += flake.speedY;
         flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.2;
 
-        if (flake.y > height) {
+        // Сніжинка тане, коли падає у болото знизу
+        if (flake.y > height - 30) {
           flake.y = -5;
           flake.x = Math.random() * width;
         }
