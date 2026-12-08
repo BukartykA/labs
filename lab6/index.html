@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №6 — Робота з DOM та подіями</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="../index.html" class="header__back-link">← На головну курсу</a>
+      <h1 class="header__title">Менеджер завдань (DOM &amp; Events)</h1>
+      <p class="header__subtitle">Лабораторна робота №6: додавання, редагування та видалення елементів</p>
+    </header>
+
+    <main class="main">
+      <!-- Форма створення / редагування завдання -->
+      <section class="task-form-section">
+        <h2 class="task-form-section__heading" id="form-heading">Нове завдання</h2>
+        <form class="task-form" id="task-form">
+          <div class="task-form__group">
+            <label for="task-title" class="task-form__label">Назва завдання *</label>
+            <input type="text" id="task-title" name="title" class="task-form__input" placeholder="Наприклад: Здати лабораторну роботу №6" required>
+          </div>
+
+          <div class="task-form__group">
+            <label for="task-desc" class="task-form__label">Опис завдання</label>
+            <textarea id="task-desc" name="description" class="task-form__textarea" rows="3" placeholder="Деталі виконання завдання..."></textarea>
+          </div>
+
+          <div class="task-form__group">
+            <label for="task-priority" class="task-form__label">Пріоритет</label>
+            <select id="task-priority" name="priority" class="task-form__select">
+              <option value="Низький">Низький</option>
+              <option value="Середній" selected>Середній</option>
+              <option value="Високий">Високий</option>
+            </select>
+          </div>
+
+          <div class="task-form__actions">
+            <button type="submit" class="btn btn--primary" id="submit-btn">Додати завдання</button>
+            <button type="button" class="btn btn--secondary hidden" id="cancel-btn">Скасувати редагування</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Список карток завдань -->
+      <section class="task-list-section">
+        <div class="task-list-section__header">
+          <h2 class="task-list-section__heading">Список завдань</h2>
+          <span class="task-list-section__counter" id="task-counter">Всього: 0</span>
+        </div>
+        <div class="task-list" id="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Шаблон картки завдання -->
+  <template id="task-template">
+    <article class="task-card">
+      <div class="task-card__content">
+        <div class="task-card__top">
+          <h3 class="task-card__title"></h3>
+          <span class="task-card__priority"></span>
+        </div>
+        <p class="task-card__desc"></p>
+      </div>
+      <div class="task-card__actions">
+        <button type="button" class="task-card__btn task-card__btn--done" data-action="toggle" title="Позначити виконаним">
+          <svg class="task-card__icon" width="18" height="18"><use href="img/sprite.svg#icon-check"></use></svg>
+        </button>
+        <button type="button" class="task-card__btn task-card__btn--edit" data-action="edit" title="Редагувати">
+          <svg class="task-card__icon" width="18" height="18"><use href="img/sprite.svg#icon-edit"></use></svg>
+        </button>
+        <button type="button" class="task-card__btn task-card__btn--delete" data-action="delete" title="Видалити">
+          <svg class="task-card__icon" width="18" height="18"><use href="img/sprite.svg#icon-delete"></use></svg>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

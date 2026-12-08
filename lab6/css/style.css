@@ -1,0 +1,254 @@
+:root {
+  --bg-color: #f3f4f6;
+  --card-bg: #ffffff;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 24px 16px;
+}
+
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header BEM */
+.header {
+  margin-bottom: 28px;
+}
+
+.header__back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header__back-link:hover {
+  text-decoration: underline;
+}
+
+.header__title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.header__subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Form Section BEM */
+.task-form-section {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.task-form-section__heading {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.task-form__group {
+  margin-bottom: 14px;
+}
+
+.task-form__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.task-form__input,
+.task-form__textarea,
+.task-form__select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.task-form__input:focus,
+.task-form__textarea:focus,
+.task-form__select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.task-form__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons BEM */
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn--secondary {
+  background-color: #e5e7eb;
+  color: var(--text-main);
+}
+
+/* Task List BEM */
+.task-list-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.task-list-section__heading {
+  font-size: 18px;
+}
+
+.task-list-section__counter {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Task Card BEM */
+.task-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.task-card--completed {
+  opacity: 0.65;
+  background-color: #f9fafb;
+}
+
+.task-card--completed .task-card__title {
+  text-decoration: line-through;
+}
+
+.task-card__content {
+  flex: 1;
+}
+
+.task-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.task-card__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.task-card__priority {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #e0e7ff;
+  color: var(--primary);
+}
+
+.task-card__priority--high {
+  background-color: #fee2e2;
+  color: var(--danger);
+}
+
+.task-card__priority--low {
+  background-color: #dcfce7;
+  color: var(--success);
+}
+
+.task-card__desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.task-card__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.task-card__btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-card__btn--done:hover {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.task-card__btn--edit:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.task-card__btn--delete:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
