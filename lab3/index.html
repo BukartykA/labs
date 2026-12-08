@@ -3,21 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторні роботи з Web-програмування</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-    h1 { color: #003366; }
-    ul { line-height: 2; font-size: 18px; }
-    a { color: #0055aa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <title>Лабораторна робота №3 — Новини Львівської політехніки</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <h1>Web-програмування — Лабораторні роботи</h1>
-  <nav>
-    <ul>
-      <li><a href="lab3/index.html">Лабораторна робота №3 (CSS Grid та SCSS)</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="logo">Національний університет «Львівська політехніка»</div>
+      <nav class="main-nav">
+        <a href="../index.html">На головну курсу</a>
+        <a href="#news">Новини</a>
+        <a href="#events">Події</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="news-section" id="news">
+      <h1 class="section-title">Новини університету</h1>
+      
+      <div class="news-grid">
+        <article class="news-card">
+          <img src="https://placehold.co/400x250/003366/ffffff?text=LPNU+News+1" alt="Новина 1">
+          <div class="news-content">
+            <span class="news-date">08 грудня 2026</span>
+            <h2 class="news-title"><a href="#">Міжнародна наукова конференція у Львівській політехніці</a></h2>
+            <p class="news-excerpt">Науковці університету представили результати досліджень у сфері інформаційних технологій.</p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img src="https://placehold.co/400x250/004488/ffffff?text=LPNU+News+2" alt="Новина 2">
+          <div class="news-content">
+            <span class="news-date">07 грудня 2026</span>
+            <h2 class="news-title"><a href="#">Відкриття нової навчальної лабораторії для студентів</a></h2>
+            <p class="news-excerpt">Сучасне обладнання дозволить студентам опановувати практичні навички розробки.</p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img src="https://placehold.co/400x250/0055aa/ffffff?text=LPNU+News+3" alt="Новина 3">
+          <div class="news-content">
+            <span class="news-date">06 грудня 2026</span>
+            <h2 class="news-title"><a href="#">Студенти Політехніки перемогли у всеукраїнському хакатоні</a></h2>
+            <p class="news-excerpt">Команда факультету комп'ютерних наук посіла перше місце серед 50 університетів.</p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img src="https://placehold.co/400x250/0066cc/ffffff?text=LPNU+News+4" alt="Новина 4">
+          <div class="news-content">
+            <span class="news-date">05 грудня 2026</span>
+            <h2 class="news-title"><a href="#">День відкритих дверей в Інституті комп'ютерних наук</a></h2>
+            <p class="news-excerpt">Абітурієнти ознайомилися з освітніми програмами та умовами вступу у 2027 році.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
