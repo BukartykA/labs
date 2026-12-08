@@ -5,27 +5,182 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Лабораторні роботи з Web-програмування</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-    h1 { color: #003366; }
-    ul { line-height: 2; font-size: 18px; }
-    a { color: #0055aa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    nav a::after {
+      content: "→";
+      color: #7dd3fc;
+      font-size: 1.15rem;
+      transition: transform 0.25s ease;
+    }
+
+    nav a[target="_blank"]::after {
+      content: "↗";
+    }
+
+    nav a:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+    }
+
+    nav a:hover::after {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 24px 16px;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+      nav a {
+        padding: 12px 14px;
+        font-size: 0.92rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Web-програмування — Лабораторні роботи</h1>
-  <nav>
-    <ul>
-      <li><a href="lab3/index.html">Лабораторна робота №3 (CSS Grid та SCSS)</a></li>
-      <li><a href="lab4/index.html">Лабораторна робота №4 (Функції у JavaScript)</a></li>
-      <li><a href="lab5/index.html">Лабораторна робота №5 (Система класів у JavaScript)</a></li>
-      <li><a href="lab6/index.html">Лабораторна робота №6 (Робота з DOM та подіями)</a></li>
-      <li><a href="lab7/index.html">Лабораторна робота №7 (Завантаження даних з API)</a></li>
-      <li><a href="lab8/index.html">Лабораторна робота №8 (Робота з API-даними на TypeScript)</a></li>
-      <li><a href="lab9/dist/lab9/browser/index.html">Лабораторна робота №9 (Angular Todo List)</a></li>
-      <li><a href="https://bukartyka-labs-todo.onrender.com/api/v1/todoItem" target="_blank">Лабораторна робота №10 (Node.js API на Render)</a></li>
-      <li><a href="https://bukartyka-labs-express.onrender.com/api-docs" target="_blank">Лабораторна робота №11 (Express.js REST API + Swagger)</a></li>
-    </ul>
-  </nav>
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="container">
+    <h1>Web-програмування — Лабораторні роботи</h1>
+    <nav>
+      <ul>
+        <li><a href="lab3/index.html">Лабораторна робота №3 (CSS Grid та SCSS)</a></li>
+        <li><a href="lab4/index.html">Лабораторна робота №4 (Функції у JavaScript)</a></li>
+        <li><a href="lab5/index.html">Лабораторна робота №5 (Система класів у JavaScript)</a></li>
+        <li><a href="lab6/index.html">Лабораторна робота №6 (Робота з DOM та подіями)</a></li>
+        <li><a href="lab7/index.html">Лабораторна робота №7 (Завантаження даних з API)</a></li>
+        <li><a href="lab8/index.html">Лабораторна робота №8 (Робота з API-даними на TypeScript)</a></li>
+        <li><a href="lab9/dist/lab9/browser/index.html">Лабораторна робота №9 (Angular Todo List)</a></li>
+        <li><a href="https://bukartyka-labs-todo.onrender.com/api/v1/todoItem" target="_blank">Лабораторна робота №10 (Node.js API на Render)</a></li>
+        <li><a href="https://bukartyka-labs-express.onrender.com/api-docs" target="_blank">Лабораторна робота №11 (Express.js REST API + Swagger)</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const snowflakes = Array.from({ length: 110 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1,
+      speedY: Math.random() * 1.2 + 0.4,
+      speedX: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.6 + 0.25
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const flake of snowflakes) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        ctx.fill();
+
+        flake.y += flake.speedY;
+        flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.2;
+
+        if (flake.y > height) {
+          flake.y = -5;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+      }
+
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+  </script>
 </body>
 </html>
