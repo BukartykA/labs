@@ -8,7 +8,7 @@ const mouse = new Product("Бездротова миша Logitech", 1200, "Ак�
 const headphones = new Product("Навушники Sony", 4300, "Аудіо");
 
 // Створюємо покупця (наслідується від User)
-const customer = new Customer("Олександр Букартик");
+const customer = new Customer("Андрій Букартик");
 console.log(customer.getInfo());
 
 // Формуємо перше замовлення та додаємо покупцю
